@@ -1,0 +1,30 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: task-manager-side
+
+  profiles:
+    active: prod
+
+  cloud:
+    config:
+      enabled: true
+
+  config:
+    import: optional:configserver:http://localhost:8071/
+
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
+
+  # actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
